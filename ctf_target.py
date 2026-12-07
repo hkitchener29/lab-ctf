@@ -32,13 +32,12 @@ async def form():
 
 @app.post('/', response_class=HTMLResponse)
 async def login(username: str = Form(''), password: str = Form('')):
-    # NEVER build a query like this. Gluing user input into SQL is the whole bug.
     row = db.execute(
         "SELECT username, flag FROM users WHERE username = ? AND password = ?",
-        (username, password)
+        (username, password),
     ).fetchone()
     if row:
-        return FORM + f'<p>Logged in as <b>{row[0]}</b>. Flag: <code>{row[2]}</code></p>'
+        return FORM + f'<p>Logged in as <b>{row[0]}</b>. Flag: <code>{row[1]}</code></p>'
     return FORM + '<p>Wrong username or password.</p>'
 
 if __name__ == '__main__':
