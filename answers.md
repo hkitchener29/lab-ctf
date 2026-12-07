@@ -14,7 +14,8 @@ First flag: CTF{single_quotes_are_a_skeleton_key}
 
 Paste just the username on the empty line between the triple backticks.
 
-```admin' --
+```
+admin' --
 ```
 
 Why it worked: My input closed the username's quote and then used -- to comment out the rest of the query, so the password check never happened and the database matched the admin row on username alone.
